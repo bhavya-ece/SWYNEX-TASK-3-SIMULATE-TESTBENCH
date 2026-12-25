@@ -1,0 +1,71 @@
+module testbench;
+
+reg reset;
+reg enable;
+reg input_a;
+reg input_b;
+wire output_y;
+
+
+digital_controller dut (
+ 
+   .reset(reset),
+    .enable(enable),
+
+    .input_a(input_a),
+ 
+   .input_b(input_b),
+ 
+   .output_y(output_y)
+
+);
+
+
+initial begin
+
+    $dumpfile("wave.vcd");
+ 
+   $dumpvars(0, testbench);
+
+ 
+   // T01: Normal operation
+
+    reset = 0; enable = 1; input_a = 1; input_b = 1;
+
+    #10;
+
+
+    // T02: One input disabled
+ 
+   reset = 0; enable = 1; input_a = 1; input_b = 0;
+
+    #10;
+
+
+    // T03: Reset active
+
+    reset = 1; enable = 1; input_a = 1; input_b = 1;
+
+    #10;
+
+
+    // T04: Missing input
+ 
+   reset = 0; enable = 1; input_a = 1'bx; input_b = 1;
+
+   #10;
+
+
+    // T05: Constraint violation
+
+    reset = 0; enable = 1; input_a = 2; input_b = 1;
+
+    #10;
+
+
+    $finish;
+
+end
+
+
+endmodule

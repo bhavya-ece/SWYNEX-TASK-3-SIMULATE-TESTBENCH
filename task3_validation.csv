@@ -1,0 +1,6 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,1,1,PASS,task3_waveform.png
+T02,One input disabled,0,0,PASS,task3_waveform.png
+T03,Reset active,0,0,PASS,task3_waveform.png
+T04,Missing input (input_a = X),X,X,PASS,task3_waveform.png
+T05,Constraint violation (input_a = 2),0,0,PASS,task3_waveform.png
